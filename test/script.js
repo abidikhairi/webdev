@@ -1,15 +1,16 @@
-const button = document.querySelector("#btn");
-const list = document.querySelector('#list')
 
-button.addEventListener('click', () => {
-    const li = document.createElement('li')
-    li.textContent = "$$$$$$$$$"
-    list.append(li)
+
+let btn = document.querySelector('#hello')
+
+
+btn.addEventListener('click', function() {
+
+    let e = document.createElement('p')
+    e.innerText = "Hello World"
+    // <p>Hello World</p>
+    
+    let output = document.querySelector('#output')
+    output.append(e)
+
 })
-
-if ("5" === 5) {
-    console.log("equal")
-} else {
-    console.log('not equal')
-}
 
