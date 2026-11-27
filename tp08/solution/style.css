@@ -1,0 +1,12 @@
+body { font-family: sans-serif; background: #e0ecff; }
+main {
+  max-width: 360px;
+  margin: 30px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 16px;
+  text-align: center;
+}
+#pet { font-size: 90px; }
+progress { width: 180px; }
+button { font-size: 16px; padding: 8px 12px; }

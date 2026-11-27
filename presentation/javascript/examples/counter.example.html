@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter — JavaScript example</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #22303f;
+      background: #fffbf0;
+    }
+
+    .card {
+      width: min(420px, calc(100% - 32px));
+      padding: 32px;
+      text-align: center;
+      background: #fff;
+      border: 3px solid #22303f;
+      border-radius: 28px 10px 28px 10px / 10px 28px 10px 28px;
+      box-shadow: 8px 8px 0 rgba(34, 48, 63, 0.12);
+    }
+
+    h1 { margin: 0 0 4px; font-size: 30px; }
+
+    .value {
+      margin: 12px 0;
+      font-size: 96px;
+      font-weight: 800;
+      line-height: 1;
+      color: #3b82f6;
+    }
+
+    .message {
+      min-height: 26px;
+      margin: 0 0 20px;
+      color: #667386;
+    }
+
+    .buttons { display: flex; gap: 10px; justify-content: center; }
+
+    button {
+      padding: 10px 22px;
+      font: inherit;
+      font-weight: 700;
+      color: #22303f;
+      background: #f5c518;
+      border: 3px solid #22303f;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #ffdd63; }
+    button.reset { background: #ffe3e3; }
+    button.reset:hover { background: #ffc9c9; }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <h1>Counter</h1>
+    <p class="message" id="message">Use the buttons below.</p>
+
+    <p class="value" id="value">0</p>
+
+    <div class="buttons">
+      <button id="minus" type="button">-1</button>
+      <button id="plus" type="button">+1</button>
+      <button class="reset" id="reset" type="button">Reset</button>
+    </div>
+  </main>
+
+  <script>
+    const value = document.querySelector("#value");
+    const message = document.querySelector("#message");
+    const plus = document.querySelector("#plus");
+    const minus = document.querySelector("#minus");
+    const reset = document.querySelector("#reset");
+
+    let count = 0;
+
+    function update() {
+      value.textContent = count;
+
+      if (count > 0) {
+        message.textContent = "Going up!";
+      } else if (count < 0) {
+        message.textContent = "Going down!";
+      } else {
+        message.textContent = "Back to zero.";
+      }
+    }
+
+    plus.addEventListener("click", function () {
+      count = count + 1;
+      update();
+    });
+
+    minus.addEventListener("click", function () {
+      count = count - 1;
+      update();
+    });
+
+    reset.addEventListener("click", function () {
+      count = 0;
+      update();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réservation d'une chambre</title>
+</head>
+<body>
+  <h1>Réservation d'une chambre</h1>
+
+  <form action="#" method="post">
+
+    <!-- Première partie : informations du client -->
+    <fieldset>
+      <legend>Informations du client</legend>
+
+      <label for="nom">Nom complet :</label>
+      <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+      <br>
+
+      <label for="email">Adresse e-mail :</label>
+      <input type="email" id="email" name="email">
+      <br>
+
+      <p>Type de client :</p>
+      <input type="radio" id="particulier" name="typeclient" value="particulier" checked>
+      <label for="particulier">Particulier</label>
+      <input type="radio" id="entreprise" name="typeclient" value="entreprise">
+      <label for="entreprise">Entreprise</label>
+      <br>
+
+      <label for="arrivee">Date d'arrivée :</label>
+      <input type="date" id="arrivee" name="arrivee">
+      <br>
+
+      <label for="nuits">Nombre de nuits :</label>
+      <input type="range" id="nuits" name="nuits" min="1" max="30" value="2">
+      <br>
+
+      <label for="piece">Pièce d'identité :</label>
+      <input type="file" id="piece" name="piece" accept="image/*">
+    </fieldset>
+
+    <!-- Deuxième partie : détails de la réservation -->
+    <fieldset>
+      <legend>Détails de la réservation</legend>
+
+      <label for="utilisateur">Nom d'utilisateur :</label>
+      <input type="text" id="utilisateur" name="utilisateur" maxlength="15">
+      <br>
+
+      <label for="motdepasse">Mot de passe :</label>
+      <input type="password" id="motdepasse" name="motdepasse" minlength="8">
+      <br>
+
+      <p>Services :</p>
+      <input type="checkbox" id="petitdej" name="services" value="petit-dejeuner">
+      <label for="petitdej">Petit-déjeuner</label>
+      <input type="checkbox" id="navette" name="services" value="navette">
+      <label for="navette">Navette aéroport</label>
+      <input type="checkbox" id="sport" name="services" value="sport">
+      <label for="sport">Salle de sport</label>
+      <input type="checkbox" id="blanchisserie" name="services" value="blanchisserie">
+      <label for="blanchisserie">Blanchisserie</label>
+      <br>
+
+      <label for="chambre">Type de chambre :</label>
+      <select id="chambre" name="chambre">
+        <option value="simple" selected>Chambre simple</option>
+        <option value="double">Chambre double</option>
+        <option value="suite">Suite</option>
+      </select>
+    </fieldset>
+
+    <!-- Validation -->
+    <br>
+    <input type="checkbox" id="conditions" name="conditions" required>
+    <label for="conditions">J'accepte les conditions d'utilisation</label>
+    <br>
+    <input type="submit" value="Envoyer">
+    <input type="reset" value="Réinitialiser">
+  </form>
+</body>
+</html>

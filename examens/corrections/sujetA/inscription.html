@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription à un atelier</title>
+</head>
+<body>
+  <h1>Inscription à un atelier</h1>
+
+  <form action="#" method="post">
+
+    <!-- Première partie : informations du participant -->
+    <fieldset>
+      <legend>Informations du participant</legend>
+
+      <label for="nom">Nom complet :</label>
+      <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+      <br>
+
+      <label for="email">Adresse e-mail :</label>
+      <input type="email" id="email" name="email">
+      <br>
+
+      <p>Civilité :</p>
+      <input type="radio" id="madame" name="civilite" value="madame" checked>
+      <label for="madame">Madame</label>
+      <input type="radio" id="monsieur" name="civilite" value="monsieur">
+      <label for="monsieur">Monsieur</label>
+      <br>
+
+      <label for="naissance">Date de naissance :</label>
+      <input type="date" id="naissance" name="naissance">
+      <br>
+
+      <label for="niveau">Niveau (0-10) :</label>
+      <input type="range" id="niveau" name="niveau" min="0" max="10" value="5">
+      <br>
+
+      <label for="photo">Photo d'identité :</label>
+      <input type="file" id="photo" name="photo" accept="image/*">
+    </fieldset>
+
+    <!-- Deuxième partie : choix de l'atelier -->
+    <fieldset>
+      <legend>Choix de l'atelier</legend>
+
+      <label for="utilisateur">Nom d'utilisateur :</label>
+      <input type="text" id="utilisateur" name="utilisateur" maxlength="15">
+      <br>
+
+      <label for="motdepasse">Mot de passe :</label>
+      <input type="password" id="motdepasse" name="motdepasse" minlength="8">
+      <br>
+
+      <p>Ateliers :</p>
+      <input type="checkbox" id="robotique" name="ateliers" value="robotique">
+      <label for="robotique">Robotique</label>
+      <input type="checkbox" id="ia" name="ateliers" value="ia">
+      <label for="ia">Intelligence Artificielle</label>
+      <input type="checkbox" id="cyber" name="ateliers" value="cybersecurite">
+      <label for="cyber">Cybersécurité</label>
+      <input type="checkbox" id="devweb" name="ateliers" value="devweb">
+      <label for="devweb">Développement Web</label>
+      <br>
+
+      <label for="session">Session :</label>
+      <select id="session" name="session">
+        <option value="matin" selected>Matin</option>
+        <option value="apres-midi">Après-midi</option>
+      </select>
+    </fieldset>
+
+    <!-- Validation -->
+    <br>
+    <input type="checkbox" id="conditions" name="conditions" required>
+    <label for="conditions">J'accepte les conditions d'utilisation</label>
+    <br>
+    <input type="submit" value="Envoyer">
+    <input type="reset" value="Réinitialiser">
+  </form>
+</body>
+</html>

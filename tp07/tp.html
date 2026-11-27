@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>TP : Liste de tâches</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  body { font: 10.5pt/1.4 "Noto Sans", "DejaVu Sans", sans-serif; color: #22303f; margin: 0; }
+  .school { font-size: 9pt; text-align: center; font-weight: bold; }
+  header { border-bottom: 3px solid #22303f; padding-bottom: 6px; margin-bottom: 10px; }
+  .meta { display: flex; justify-content: space-between; font-size: 9pt; }
+  h1 { font-size: 21pt; margin: 8px 0 0; }
+  h2 { font-size: 12.5pt; margin: 14px 0 5px; padding: 3px 8px; background: #e0ecff; border-left: 5px solid #22303f; break-after: avoid; display: flex; justify-content: space-between; }
+  h2 span { font-weight: normal; font-size: 10pt; }
+  p, ul, ol { margin: 5px 0; }
+  ul, ol { padding-left: 20px; }
+  code, pre { font-family: "Fira Code", "DejaVu Sans Mono", monospace; font-size: 9pt; font-variant-ligatures: none; }
+  code { background: #f1f3f6; padding: 0 3px; border-radius: 3px; }
+  pre { background: #f1f3f6; border-radius: 6px; padding: 7px 10px; margin: 6px 0; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; break-inside: avoid; }
+  th, td { border: 1px solid #8a97a8; padding: 3px 8px; text-align: left; }
+  th { background: #fff3c4; }
+  .check { background: #ddf7e5; border-radius: 6px; padding: 5px 10px; break-inside: avoid; }
+  .check::before { content: "✔ Vérification : "; font-weight: bold; }
+  .file { font-weight: bold; margin-top: 8px; break-after: avoid; }
+  pre.full { font-size: 8.5pt; line-height: 1.3; margin-top: 2px; }
+  .step { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="school">Faculté des Sciences Juridiques Economiques et de Gestion de Jendouba</div>
+  <div class="meta"><span>Programmation web 1 · 2ème année</span><span>Travaux pratiques · Introduction à JavaScript · 30 minutes</span></div>
+  <h1>Ma liste de tâches ✅</h1>
+</header>
+<p>Vous allez créer une petite « to-do list » : ajouter une tâche, la marquer comme terminée et la supprimer. <b>Vous ne programmez que le JavaScript.</b></p>
+
+<h2>Préparation <span>5 min</span></h2>
+<p>Créez un dossier <code>todo</code> contenant les trois fichiers ci-dessous. Ouvrez <code>index.html</code> dans le navigateur, puis la console (<b>F12</b>). Après chaque modification, <b>enregistrez et rechargez</b> la page.</p>
+<div class="step"><div class="file">📄 index.html</div>
+<pre class="full">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Ma liste de tâches&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Ma liste de tâches&lt;/h1&gt;
+
+  &lt;input id="task-input" type="text" placeholder="Nouvelle tâche"&gt;
+  &lt;button id="add-btn"&gt;Ajouter&lt;/button&gt;
+
+  &lt;ul id="task-list"&gt;&lt;/ul&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<div class="step"><div class="file">📄 style.css</div>
+<pre class="full">body { font-family: sans-serif; max-width: 400px; margin: 30px auto; }
+li { margin: 8px 0; }
+li span { margin-right: 10px; cursor: pointer; }
+.done { text-decoration: line-through; color: gray; }</pre></div>
+<div class="step"><div class="file">📄 script.js (point de départ)</div>
+<pre class="full">console.log("Le script est chargé !");
+
+// Écrivez votre code ci-dessous</pre></div>
+
+<div class="step">
+<h2>Étape 1 · Sélectionner les éléments <span>5 min</span></h2>
+<pre>const input = document.querySelector("#task-input");</pre>
+<p>De la même façon, créez les constantes <code>addButton</code> (le bouton) et <code>list</code> (la liste).</p>
+<p class="check"><code>console.log(addButton, list);</code> n'affiche pas <code>null</code>.</p>
+</div>
+
+<div class="step">
+<h2>Étape 2 · Ajouter une tâche <span>10 min</span></h2>
+<p>Écrivez une fonction <code>addTask()</code>, puis exécutez-la au clic sur le bouton :</p>
+<pre>addButton.addEventListener("click", addTask);</pre>
+<p>Dans la fonction :</p>
+<ol>
+  <li>lisez le texte saisi : <code>const text = input.value.trim();</code></li>
+  <li>si le texte est vide (<code>text === ""</code>), quittez la fonction avec <code>return;</code></li>
+  <li>créez un élément <code>li</code> avec <code>document.createElement("li")</code> ;</li>
+  <li>créez un <code>span</code> et placez le texte dans son <code>textContent</code> ;</li>
+  <li>placez le <code>span</code> dans le <code>li</code> avec <code>li.append(span);</code>, puis le <code>li</code> dans la liste ;</li>
+  <li>videz le champ : <code>input.value = "";</code></li>
+</ol>
+<p class="check">La tâche apparaît dans la liste. Un champ vide n'ajoute rien.</p>
+</div>
+
+<div class="step">
+<h2>Étape 3 · Terminer une tâche <span>5 min</span></h2>
+<p>Dans <code>addTask()</code>, ajoutez au <code>span</code> un écouteur <code>click</code> qui exécute :</p>
+<pre>span.classList.toggle("done");</pre>
+<p class="check">Un clic sur le texte le barre. Un second clic enlève le trait.</p>
+</div>
+
+<div class="step">
+<h2>Étape 4 · Supprimer une tâche <span>5 min</span></h2>
+<p>Toujours dans <code>addTask()</code>, créez un bouton avec <code>createElement("button")</code>, donnez-lui le texte « Supprimer » et ajoutez-le dans le <code>li</code>. Au clic sur ce bouton, exécutez <code>li.remove();</code></p>
+<p class="check">Chaque bouton supprime uniquement sa propre tâche.</p>
+</div>
+
+<div class="step">
+<h2>Terminé en avance ? Bonus <span>facultatif</span></h2>
+<ul>
+  <li><b>A :</b> ajoutez aussi la tâche avec la touche <b>Entrée</b> (événement <code>keydown</code>, <code>event.key === "Enter"</code>).</li>
+  <li><b>B :</b> ajoutez un bouton « Tout effacer » qui vide la liste.</li>
+</ul>
+</div>
+</body>
+</html>

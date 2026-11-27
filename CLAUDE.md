@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Teaching materials for a university intro-to-web-development session (audience: complete beginners, pure HTML only — no CSS/JS in the student exercise). There is no application code, package.json, test suite, or git repo; the content is a Marp slide deck plus a sample resume page.
+Teaching materials for university intro-to-web-development sessions (audience: complete beginners). The content is Marp slide decks, practice pages in `tp01`–`tp05`, and a sample resume. There is no application code, package.json, or test suite.
 
 - `presentation/introduction/` — the Marp deck (see its `README.md` for the 8-section outline).
   - `slides.md` — the source; edit this. Slides are separated by `---`.
@@ -15,6 +15,10 @@ Teaching materials for a university intro-to-web-development session (audience: 
   - `examples/resume.example.html` — reference solution for the "Your turn" section (section 7).
 - `presentation/tables-and-forms/` — session 2 deck (tables, forms, 2 exercises). Same layout; `theme.css` and `assets/` are copies of the introduction deck's plus extra `.demo` styles for live form controls.
 - `presentation/css/` — session 3 deck (CSS basics → layout → frameworks). `theme.css` and `assets/` copied from tables-and-forms, plus `.demo.plain` and `.sw` helpers.
+- `presentation/javascript/` — session 4 deck (JS basics → functions/events → DOM → task-list project). `theme.css` and `assets/` copied from the CSS deck, plus a `.console` helper. `examples/counter.example.html` is a one-file interactive page.
+- `tp01`–`tp04` — in-class practice solutions (HTML resume/invoice/register, CSS resume, selectors).
+- `tp05/` — the JavaScript sample project: `index.html`, `style.css`, `script.js` (study checklist with filters and `localStorage`).
+- `tp06/` — a second JavaScript project: a snow effect on an HTML page (`index.html`, `style.css`, `script.js`) with a toggle, an intensity slider and `prefers-reduced-motion` support.
 - `resume/resume.html` — a standalone resume page.
 
 Each deck has its own `README.md` with its section outline. Theme changes are not shared: edit the copy in the deck you are working on.
@@ -41,4 +45,4 @@ marp slides.md --theme theme.css --html --allow-local-files --images png
 - Per-slide styling uses Marp directives, e.g. `<!-- _class: title -->`, `<!-- _class: section s2 -->`, `<!-- _class: dense -->`; the classes are defined in `theme.css`. Front matter sets `theme: doodle`, `paginate`, `html: true`, and the footer.
 - Icons: `![w:120](assets/icons/robot.svg)` or inline `<img src="assets/icons/...">`.
 - `theme.css` is large mostly because of embedded base64 fonts (Bangers, Caveat, Comic Neue, Fira Code) — avoid reading it whole; grep for the class you need.
-- Keep the deck beginner-friendly: the exercise restricts students to HTML tags (headings, `br`, `img`, `p`, lists, forms).
+- Keep each deck beginner-friendly and to its scope: the introduction exercise restricts students to HTML tags; the JavaScript deck uses plain JS (`const`/`let`, `===`, `addEventListener`, `textContent`) with no libraries or build step.

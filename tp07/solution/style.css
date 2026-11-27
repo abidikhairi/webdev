@@ -1,0 +1,4 @@
+body { font-family: sans-serif; max-width: 400px; margin: 30px auto; }
+li { margin: 8px 0; }
+li span { margin-right: 10px; cursor: pointer; }
+.done { text-decoration: line-through; color: gray; }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let it snow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="scene">
+    <section class="card">
+      <p class="kicker">A tiny JavaScript project</p>
+      <h1>Let it snow</h1>
+      <p class="intro">
+        Every snowflake is a <code>&lt;span&gt;</code> created by JavaScript.
+        CSS gives it a size, a speed and a fall animation.
+      </p>
+
+      <div class="controls">
+        <button id="toggle" type="button">Turn snow off</button>
+
+        <div class="slider">
+          <label for="density">
+            Intensity: <strong id="density-value">90</strong> flakes
+          </label>
+          <input id="density" type="range" min="0" max="150" value="90">
+        </div>
+      </div>
+
+      <p class="hint">
+        Move the slider to add or remove flakes. Turn the snow off to see the page without it.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

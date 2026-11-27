@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+  color: #eaf4ff;
+  background:
+    radial-gradient(circle at 76% 16%, rgba(255, 255, 255, 0.16), transparent 24%),
+    linear-gradient(160deg, #081726 0%, #12304d 55%, #235078 100%);
+  background-attachment: fixed;
+}
+
+.scene {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 100%);
+  padding: 44px;
+  background: rgba(8, 25, 43, 0.58);
+  border: 1px solid rgba(220, 238, 255, 0.28);
+  border-radius: 30px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(10px);
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9ed0ff;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(48px, 9vw, 86px);
+  line-height: 1;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.intro {
+  max-width: 56ch;
+  margin: 20px 0 28px;
+  font-size: 18px;
+  color: #d6e7f7;
+}
+
+.intro code {
+  padding: 1px 7px;
+  font-family: "Consolas", "Fira Code", monospace;
+  font-size: 0.9em;
+  color: #0b2136;
+  background: #d9ecff;
+  border-radius: 6px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 30px;
+  align-items: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(220, 238, 255, 0.2);
+  border-radius: 18px;
+}
+
+button {
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 700;
+  color: #0b2136;
+  background: #eaf4ff;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.slider {
+  flex: 1 1 250px;
+  min-width: 220px;
+}
+
+.slider label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  color: #c7dcf0;
+}
+
+.slider strong {
+  color: #ffffff;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #9ed0ff;
+  cursor: pointer;
+}
+
+.hint {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: #a9c2da;
+}
+
+/* ---------------------------------------------------------------
+   Snow layer: fixed, decorative, never blocks clicks
+   --------------------------------------------------------------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow.is-off {
+  display: none;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+  animation-name: fall;
+  animation-duration: var(--duration);
+  animation-delay: var(--delay);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(360deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: 28px 22px;
+  }
+
+  .controls {
+    padding: 16px;
+  }
+}

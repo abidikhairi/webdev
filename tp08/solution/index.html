@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Pet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Pixel Pet</h1>
+    <div id="pet">🐱</div>
+    <p id="message">Bonjour ! Prends soin de moi.</p>
+
+    <div class="stat">
+      <label for="food-bar">Repas</label>
+      <progress id="food-bar" max="100" value="0"></progress>
+      <span id="food-value">?</span>
+    </div>
+    <div class="stat">
+      <label for="joy-bar">Joie</label>
+      <progress id="joy-bar" max="100" value="0"></progress>
+      <span id="joy-value">?</span>
+    </div>
+    <div class="stat">
+      <label for="energy-bar">Énergie</label>
+      <progress id="energy-bar" max="100" value="0"></progress>
+      <span id="energy-value">?</span>
+    </div>
+
+    <div class="actions">
+      <button id="feed-btn">🍗 Nourrir</button>
+      <button id="play-btn">🧶 Jouer</button>
+      <button id="sleep-btn">💤 Dormir</button>
+    </div>
+
+    <p>Âge : <span id="age">0</span></p>
+    <button id="restart-btn" hidden>🔁 Rejouer</button>
+
+    <!-- pour le bonus A -->
+    <ul id="log"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
